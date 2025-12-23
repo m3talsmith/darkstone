@@ -1,0 +1,16 @@
+targets:
+  $default:
+    builders:
+      darkstone|darkstone:
+        generate_for:
+          - lib/**.dart
+          - example/**.dart
+
+builders:
+  darkstone:
+    import: "package:darkstone/builder.dart"
+    builder_factories: ["darkstoneBuilder"]
+    build_extensions: { ".dart": [".g.dart"] }
+    auto_apply: dependents
+    build_to: source
+    applies_builders: []
